@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F5F4ED">
+<title>嘿哈土豆 · 大模型方向产品经理作品集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F4ED;
+  --bg-soft:#ECE9DD;
+  --surface:#FFFFFF;
+  --ink:#1A2622;
+  --ink-soft:#3D4944;
+  --muted:#7A857F;
+  --line:#D8D4C5;
+  --line-soft:#E8E4D6;
+  --emerald:#0E5C50;
+  --emerald-soft:#E4EEEB;
+  --gold:#B89254;
+  --gold-soft:#E6D8B7;
+  --sage:#B7C5BC;
+  --shell:#E4CFB8;
+  --serif:'Cormorant Garamond','Noto Serif SC','Times New Roman',serif;
+  --serif-zh:'Noto Serif SC','Source Han Serif SC','Cormorant Garamond',serif;
+  --sans:'Inter','PingFang SC','Helvetica Neue','Microsoft YaHei',sans-serif;
+  --r:24px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+body{line-height:1.65;font-size:15px}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::selection{background:var(--emerald);color:var(--bg)}
+
+/* ===== 全局排版 ===== */
+.container{max-width:1180px;margin:0 auto;padding:0 36px}
+section{position:relative;padding:140px 0;border-bottom:1px solid var(--line-soft)}
+section:last-of-type{border-bottom:none}
+.sec-tag{
+  font-family:var(--sans);font-size:11px;font-weight:500;
+  letter-spacing:0.32em;color:var(--emerald);
+  text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:10px;
+  margin-bottom:28px;
+}
+.sec-tag::before{
+  content:"";width:28px;height:1px;background:var(--emerald);
+}
+.sec-tag .num{color:var(--gold);font-weight:600}
+.sec-title{
+  font-family:var(--serif);font-weight:500;
+  font-size:clamp(34px,4.4vw,60px);
+  line-height:1.18;letter-spacing:-0.01em;
+  color:var(--ink);
+  max-width:920px;
+  margin-bottom:24px;
+}
+.sec-title .em{color:var(--emerald);font-style:italic;font-weight:600}
+.sec-title .gold{color:var(--gold)}
+.sec-lead{
+  font-family:var(--serif-zh);
+  font-size:clamp(15px,1.18vw,18px);
+  line-height:1.85;color:var(--ink-soft);
+  max-width:760px;
+}
+.sec-lead b{color:var(--ink);font-weight:600}
+
+/* 通用滚动入场 */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.reveal.d1{transition-delay:.08s}
+.reveal.d2{transition-delay:.16s}
+.reveal.d3{transition-delay:.24s}
+.reveal.d4{transition-delay:.32s}
+.reveal.d5{transition-delay:.4s}
+
+/* ===== Nav ===== */
+nav.top{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(245,244,237,0.85);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;
+  transition:padding .3s,border-color .3s;
+}
+nav.top.scrolled{border-bottom-color:var(--line-soft)}
+.nav-inner{
+  max-width:1180px;margin:0 auto;
+  padding:22px 36px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-brand{
+  display:flex;align-items:center;gap:12px;
+  font-family:var(--serif);font-size:18px;font-weight:600;letter-spacing:0.02em;
+}
+.nav-brand .dot{width:7px;height:7px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 0 rgba(14,92,80,.4);animation:dot 2.4s ease-in-out infinite}
+.nav-brand span.sub{font-family:var(--sans);font-weight:400;color:var(--muted);font-size:12px;margin-left:6px;letter-spacing:0.04em}
+@keyframes dot{
+  0%,100%{box-shadow:0 0 0 0 rgba(14,92,80,.45)}
+  50%{box-shadow:0 0 0 8px rgba(14,92,80,0)}
+}
+.nav-links{display:flex;gap:30px;font-family:var(--sans);font-size:13px;color:var(--ink-soft)}
+.nav-links a{position:relative;transition:color .25s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1.2px;background:var(--emerald);transition:width .3s}
+.nav-links a:hover{color:var(--emerald)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{
+  font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:0.12em;
+  padding:9px 18px;border:1px solid var(--ink);border-radius:24px;
+  transition:background .25s,color .25s;
+}
+.nav-cta:hover{background:var(--ink);color:var(--bg)}
+@media(max-width:780px){.nav-links{display:none}.nav-inner{padding:18px 22px}}
+
+/* ===== Hero ===== */
+.hero{padding:170px 0 90px;border-bottom:none;position:relative;overflow:hidden}
+.hero::before,.hero::after{
+  content:"";position:absolute;pointer-events:none;
+  border-radius:50%;filter:blur(80px);opacity:.4;
+}
+.hero::before{width:520px;height:520px;background:radial-gradient(circle,#D8E5DF,transparent 70%);top:-120px;right:-100px;animation:orb 16s ease-in-out infinite}
+.hero::after{width:380px;height:380px;background:radial-gradient(circle,#E6D8B7,transparent 70%);bottom:-80px;left:-60px;animation:orb 18s ease-in-out infinite reverse}
+@keyframes orb{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.08)}}
+
+/* ===== Hero 粒子层 ===== */
+.hero-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.particle{position:absolute;color:rgba(14,92,80,0.12);font-family:'SF Mono','Menlo','Consolas',monospace;font-size:11px;letter-spacing:0.06em;white-space:nowrap;animation:particleFloat linear infinite;user-select:none}
+@keyframes particleFloat{0%{transform:translateY(100vh) translateX(0) rotate(0deg);opacity:0}8%{opacity:1}85%{opacity:0.8}100%{transform:translateY(-120px) translateX(40px) rotate(360deg);opacity:0}}
+.particle.g{color:rgba(184,146,84,0.18)}
+.particle.l{font-size:9px;color:rgba(26,38,34,0.08)}
+.particle.xl{font-size:13px;color:rgba(14,92,80,0.16)}
+
+.hero{z-index:1}
+.hero > .container{position:relative;z-index:2}
+
+.hero-tag{
+  font-family:var(--sans);font-size:12px;letter-spacing:0.36em;
+  color:var(--emerald);font-weight:600;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:14px;
+  margin-bottom:36px;
+  opacity:0;transform:translateY(16px);
+  animation:fadeUp 1s .2s forwards cubic-bezier(.2,.7,.2,1);
+}
+.hero-tag::before{content:"";width:36px;height:1.4px;background:var(--emerald)}
+.hero-tag .gold{color:var(--gold)}
+.hero h1{
+  font-family:var(--serif);font-weight:500;
+  font-size:clamp(48px,7.2vw,108px);
+  line-height:1.04;letter-spacing:-0.02em;
+  color:var(--ink);
+  margin-bottom:48px;
+  max-width:1100px;
+}
+.hero h1 .it{font-style:italic;font-weight:400;color:var(--emerald)}
+.hero h1 .rotate{
+  display:inline-block;position:relative;
+  color:var(--emerald);font-style:italic;font-weight:600;
+}
+.hero h1 .rotate .item{
+  display:inline-block;opacity:0;
+  position:absolute;left:0;top:0;
+  white-space:nowrap;
+  transform:translateY(8px);
+  transition:opacity .6s,transform .6s;
+}
+.hero h1 .rotate .item.active{opacity:1;transform:translateY(0);position:relative}
+.hero h1 .it-line{display:block}
+.hero-sub{
+  font-family:var(--serif-zh);
+  font-size:clamp(16px,1.4vw,20px);
+  line-height:1.75;color:var(--ink-soft);
+  max-width:680px;margin-bottom:64px;
+  opacity:0;animation:fadeUp 1s .5s forwards cubic-bezier(.2,.7,.2,1);
+}
+.hero-sub b{color:var(--emerald);font-weight:600;border-bottom:1.5px solid var(--gold);padding-bottom:1px}
+
+.hero-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  opacity:0;animation:fadeUp 1s .7s forwards cubic-bezier(.2,.7,.2,1);
+}
+.stat{padding:30px 24px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:none}
+.stat-num{
+  font-family:var(--serif);font-weight:500;
+  font-size:clamp(38px,4.4vw,62px);
+  line-height:1;color:var(--ink);
+  margin-bottom:8px;display:flex;align-items:baseline;gap:4px;
+}
+.stat-num .suf{font-size:0.42em;color:var(--gold);margin-left:4px}
+.stat-lbl{font-family:var(--sans);font-size:12px;color:var(--muted);letter-spacing:0.04em}
+@media(max-width:780px){
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:none}
+  .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}
+}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== 个人概览 ===== */
+.overview-grid{
+  display:grid;grid-template-columns:1.1fr 1fr;
+  gap:80px;align-items:start;margin-top:56px;
+}
+.overview-stack{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.ov-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  padding:36px 28px;
+  position:relative;overflow:hidden;
+  transition:transform .35s,box-shadow .35s;
+}
+.ov-card:hover{transform:translateY(-3px);box-shadow:0 18px 50px -28px rgba(26,38,34,.18)}
+.ov-card .ov-num{
+  font-family:var(--serif);font-weight:500;
+  font-size:46px;color:var(--emerald);
+  line-height:1;margin-bottom:14px;
+}
+.ov-card .ov-num .suf{font-size:0.36em;color:var(--gold);margin-left:4px}
+.ov-card .ov-cap{
+  font-family:var(--sans);font-size:13px;color:var(--ink);font-weight:500;
+  margin-bottom:14px;
+}
+.ov-card .ov-tags{
+  display:flex;flex-wrap:wrap;gap:8px;
+  font-family:var(--sans);font-size:11px;color:var(--muted);
+}
+.ov-card .ov-tags span{
+  padding:4px 10px;background:var(--bg-soft);border-radius:12px;letter-spacing:0.02em;
+}
+.ov-card .ov-corner{
+  position:absolute;top:24px;right:24px;
+  font-family:var(--sans);font-size:11px;color:var(--gold);font-weight:600;
+  letter-spacing:0.14em;
+}
+@media(max-width:880px){
+  .overview-grid{grid-template-columns:1fr;gap:48px}
+  .overview-stack{grid-template-columns:1fr 1fr}
+}
+
+/* ===== 核心能力 ===== */
+.cap-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:64px}
+.cap{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r);padding:32px 22px;
+  position:relative;overflow:hidden;
+  transition:transform .35s,border-color .35s,background .35s;
+}
+.cap:hover{transform:translateY(-4px);border-color:var(--emerald);background:#FAFAF3}
+.cap-mono{
+  font-family:var(--serif);font-size:18px;font-weight:600;
+  color:var(--gold);letter-spacing:0.04em;
+  margin-bottom:32px;
+}
+.cap-title{font-family:var(--serif-zh);font-size:17px;font-weight:600;color:var(--ink);margin-bottom:12px}
+.cap-desc{font-family:var(--sans);font-size:12.5px;color:var(--muted);line-height:1.7}
+.cap::after{
+  content:"";position:absolute;left:22px;right:22px;bottom:22px;height:1px;background:var(--line-soft);
+}
+@media(max-width:980px){.cap-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.cap-grid{grid-template-columns:1fr}}
+
+/* ===== Featured Project ===== */
+.featured{background:linear-gradient(180deg,#FAFAF3 0%,var(--bg) 100%)}
+.featured .container{position:relative}
+.featured-hd{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-bottom:64px}
+.featured-no{
+  font-family:var(--serif);font-size:120px;font-weight:500;
+  line-height:1;color:var(--emerald);opacity:0.16;
+  letter-spacing:-0.04em;
+}
+.featured-tagline{
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:clamp(20px,1.8vw,28px);
+  color:var(--gold);
+  margin-bottom:16px;
+}
+.featured-title{
+  font-family:var(--serif-zh);font-weight:600;
+  font-size:clamp(36px,4.6vw,64px);
+  color:var(--ink);
+  line-height:1.16;
+  letter-spacing:-0.01em;
+}
+.featured-quote{
+  font-family:var(--serif-zh);font-size:clamp(18px,1.5vw,22px);
+  line-height:1.7;color:var(--ink);max-width:680px;
+  margin-bottom:48px;
+}
+.featured-quote em{color:var(--emerald);font-style:normal;font-weight:600;background:linear-gradient(transparent 60%,var(--emerald-soft) 60%);padding:0 4px}
+
+.featured-body{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.featured-desc{font-family:var(--serif-zh);font-size:15.5px;line-height:1.95;color:var(--ink-soft)}
+.featured-desc b{color:var(--ink);font-weight:600}
+.featured-mock{
+  background:var(--surface);border-radius:var(--r);
+  border:1px solid var(--line);
+  padding:40px;
+  position:relative;
+  font-family:'SF Mono','JetBrains Mono',Menlo,monospace;
+  font-size:12.5px;line-height:1.85;color:var(--ink-soft);
+  box-shadow:0 30px 70px -40px rgba(26,38,34,.25);
+}
+.mock-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-bottom:18px;margin-bottom:22px;
+  border-bottom:1px dashed var(--line);
+  font-family:var(--sans);font-size:11px;
+}
+.mock-head .pill{background:var(--emerald);color:var(--bg);padding:3px 10px;border-radius:10px;letter-spacing:0.16em;font-weight:600}
+.mock-head .v{color:var(--muted);letter-spacing:0.1em}
+.mock-line{display:flex;gap:10px;align-items:center;margin:6px 0}
+.mock-line .arrow{color:var(--gold);font-weight:700}
+.mock-line .check{color:var(--emerald);font-weight:700}
+.mock-line .tag{font-family:var(--sans);font-size:10px;background:var(--emerald-soft);color:var(--emerald);padding:1px 6px;border-radius:6px;letter-spacing:0.04em}
+.mock-line .blink{display:inline-block;width:6px;height:11px;background:var(--ink);margin-left:3px;animation:blink 1s steps(2) infinite;vertical-align:middle}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.mock-meta{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line);font-family:var(--sans);font-size:11px;color:var(--muted);display:flex;justify-content:space-between}
+
+/* 三段式 PDV */
+.pdv-row{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:72px}
+.pdv{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:36px 30px;position:relative;
+  transition:transform .4s,border-color .4s;
+}
+.pdv:hover{transform:translateY(-4px);border-color:var(--emerald)}
+.pdv-no{
+  font-family:var(--serif);font-size:42px;font-weight:500;color:var(--gold);
+  line-height:1;margin-bottom:24px;
+}
+.pdv-stage{font-family:var(--sans);font-size:11px;letter-spacing:0.3em;color:var(--emerald);font-weight:600;text-transform:uppercase;margin-bottom:14px}
+.pdv-h{font-family:var(--serif-zh);font-size:18px;font-weight:600;color:var(--ink);margin-bottom:14px;line-height:1.45}
+.pdv-d{font-family:var(--sans);font-size:13.5px;color:var(--ink-soft);line-height:1.8}
+.featured-cta{
+  display:inline-flex;align-items:center;gap:12px;
+  margin-top:56px;padding:14px 30px;
+  background:var(--ink);color:var(--bg);
+  border-radius:30px;font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:0.06em;
+  transition:transform .3s,box-shadow .3s,background .3s;
+}
+.featured-cta:hover{background:var(--emerald);transform:translateY(-2px);box-shadow:0 14px 30px -14px rgba(14,92,80,.5)}
+.featured-cta .arrow{transition:transform .3s}
+.featured-cta:hover .arrow{transform:translateX(4px)}
+@media(max-width:880px){
+  .featured-body{grid-template-columns:1fr;gap:40px}
+  .pdv-row{grid-template-columns:1fr;gap:18px}
+  .featured-hd{grid-template-columns:1fr;gap:14px}
+  .featured-no{font-size:80px}
+}
+
+/* ===== Capability Map ===== */
+.cmap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:64px}
+.cmap{
+  background:var(--bg);border:1px solid var(--line);border-radius:var(--r);
+  padding:48px 36px;position:relative;
+  transition:background .35s,transform .35s;
+}
+.cmap:hover{background:var(--surface);transform:translateY(-3px)}
+.cmap-no{
+  font-family:var(--sans);font-size:11px;letter-spacing:0.32em;
+  color:var(--gold);font-weight:600;margin-bottom:24px;
+}
+.cmap-no .lbl{color:var(--muted);margin-left:8px}
+.cmap-h{font-family:var(--serif-zh);font-size:22px;font-weight:600;color:var(--ink);margin-bottom:20px;line-height:1.4}
+.cmap-pull{
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:18px;color:var(--emerald);line-height:1.5;margin-bottom:18px;
+}
+.cmap-d{font-family:var(--serif-zh);font-size:14.5px;color:var(--ink-soft);line-height:1.85}
+.cmap-link{
+  display:inline-flex;align-items:center;gap:8px;margin-top:24px;
+  font-family:var(--sans);font-size:12px;letter-spacing:0.12em;
+  color:var(--emerald);font-weight:600;
+  padding-bottom:2px;border-bottom:1px solid var(--emerald);
+  transition:gap .3s;
+}
+.cmap-link:hover{gap:14px}
+
+.cmap-combine{
+  text-align:center;margin-top:80px;padding:48px 24px;
+  border-top:1px solid var(--line);
+  font-family:var(--serif);
+}
+.cmap-combine .lbl{
+  font-family:var(--sans);font-size:11px;letter-spacing:0.32em;color:var(--gold);text-transform:uppercase;margin-bottom:16px;
+}
+.cmap-combine .name{font-size:clamp(32px,3.6vw,52px);font-weight:600;color:var(--ink)}
+.cmap-combine .name .em{color:var(--emerald);font-style:italic;font-weight:400}
+@media(max-width:880px){.cmap-grid{grid-template-columns:1fr;gap:20px}}
+
+/* ===== 核心项目（双卡） ===== */
+.core-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;margin-top:64px}
+.core{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:48px 40px;position:relative;overflow:hidden;
+  transition:transform .4s,box-shadow .4s,border-color .4s;
+  cursor:pointer;
+}
+.core:hover{transform:translateY(-4px);box-shadow:0 30px 70px -40px rgba(26,38,34,.2);border-color:var(--gold)}
+.core-cap{font-family:var(--sans);font-size:11px;letter-spacing:0.3em;color:var(--emerald);font-weight:600;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.core-cap .no{color:var(--gold);font-size:18px;letter-spacing:0;font-family:var(--serif);font-weight:500}
+.core-tagline{font-family:var(--serif);font-style:italic;font-weight:400;font-size:20px;color:var(--gold);margin-bottom:8px}
+.core-title{font-family:var(--serif-zh);font-size:28px;font-weight:600;color:var(--ink);margin-bottom:20px;letter-spacing:-0.01em}
+.core-desc{font-family:var(--serif-zh);font-size:14.5px;color:var(--ink-soft);line-height:1.85;margin-bottom:28px}
+.core-desc b{color:var(--ink);font-weight:600}
+.core-stack{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.core-stack span{font-family:var(--sans);font-size:11px;color:var(--muted);padding:4px 12px;background:var(--bg-soft);border-radius:12px}
+.core-link{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--sans);font-size:12px;font-weight:600;color:var(--emerald);letter-spacing:0.08em;
+  padding-bottom:2px;border-bottom:1.4px solid var(--emerald);
+  transition:gap .3s;
+}
+.core:hover .core-link{gap:16px}
+.core-visual{
+  margin-top:36px;padding-top:32px;
+  border-top:1px dashed var(--line);
+  font-family:var(--sans);font-size:13px;color:var(--ink-soft);
+}
+/* visual: health */
+.vh-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:13px}
+.vh-row:last-of-type{border-bottom:none}
+.vh-row .v{font-weight:600}
+.vh-row .v.up{color:var(--gold)}
+.vh-row .v.ok{color:var(--emerald)}
+.vh-trend{margin-top:16px}
+.vh-trend svg{width:100%;height:46px}
+/* visual: pet */
+.vp-card{
+  background:var(--bg-soft);border-radius:18px;padding:24px;text-align:center;
+}
+.vp-emoji{font-size:42px;margin-bottom:8px}
+.vp-name{font-family:var(--serif-zh);font-size:16px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.vp-stat{font-size:12px;color:var(--muted);margin-bottom:12px}
+.vp-bar{height:6px;border-radius:4px;background:#fff;overflow:hidden;margin-bottom:6px}
+.vp-bar-fill{width:65%;height:100%;background:linear-gradient(90deg,var(--emerald),#3FA48E);border-radius:4px}
+.vp-energy{font-size:11px;color:var(--emerald);font-weight:600}
+@media(max-width:880px){.core-grid{grid-template-columns:1fr;gap:18px}.core{padding:36px 28px}}
+
+/* ===== 其他经历 ===== */
+.others{background:var(--bg-soft)}
+.other-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.other{
+  background:var(--bg);border-radius:var(--r);padding:36px 28px;
+  border:1px solid var(--line);
+  transition:transform .35s,background .35s;
+}
+.other:hover{transform:translateY(-3px);background:var(--surface)}
+.other-h-en{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--gold);margin-bottom:6px}
+.other-h-zh{font-family:var(--serif-zh);font-size:20px;font-weight:600;color:var(--ink);margin-bottom:14px}
+.other-d{font-family:var(--serif-zh);font-size:13.5px;color:var(--ink-soft);line-height:1.8}
+.other-meta{margin-top:20px;padding-top:16px;border-top:1px solid var(--line-soft);font-family:var(--sans);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;letter-spacing:0.04em}
+@media(max-width:880px){.other-grid{grid-template-columns:1fr}}
+
+/* ===== AI Lab ===== */
+.lab{background:var(--ink);color:var(--bg-soft);position:relative;overflow:hidden}
+.lab::before{
+  content:"";position:absolute;width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(184,146,84,.18),transparent 70%);
+  top:-200px;right:-100px;filter:blur(40px);
+}
+.lab .sec-tag{color:var(--gold)}
+.lab .sec-tag::before{background:var(--gold)}
+.lab .sec-tag .num{color:var(--shell)}
+.lab .sec-title{color:var(--bg)}
+.lab .sec-title .em{color:var(--gold);font-style:italic}
+.lab .sec-lead{color:rgba(245,244,237,0.7)}
+.lab .sec-lead b{color:var(--bg)}
+.lab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:64px;position:relative;z-index:2}
+.lab-item{
+  border-top:1px solid rgba(245,244,237,0.18);
+  padding-top:36px;
+  transition:border-color .35s;
+}
+.lab-item:hover{border-top-color:var(--gold)}
+.lab-cap{font-family:var(--sans);font-size:11px;letter-spacing:0.32em;color:var(--gold);text-transform:uppercase;margin-bottom:18px;font-weight:600}
+.lab-pull{
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:24px;color:var(--bg);line-height:1.35;margin-bottom:14px;
+}
+.lab-pull b{font-style:normal;color:var(--gold);font-weight:500}
+.lab-d{font-family:var(--serif-zh);font-size:14px;color:rgba(245,244,237,0.7);line-height:1.85;margin-bottom:18px}
+.lab-from{
+  font-family:var(--sans);font-size:11.5px;color:var(--shell);letter-spacing:0.12em;
+  padding-top:14px;border-top:1px dashed rgba(245,244,237,0.18);
+}
+.lab-foot{
+  margin-top:80px;text-align:center;font-family:var(--serif);font-style:italic;font-size:22px;
+  color:var(--gold);
+}
+@media(max-width:880px){.lab-grid{grid-template-columns:1fr;gap:20px}}
+
+/* ===== Visual Thinking ===== */
+.vt-hd{display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:start}
+.vt-body{font-family:var(--serif-zh);font-size:15.5px;line-height:1.95;color:var(--ink-soft)}
+.vt-body p{margin-bottom:18px}
+.vt-body p:last-child{margin-bottom:0}
+.vt-body b{color:var(--ink);font-weight:600}
+.vt-body em{color:var(--emerald);font-style:italic}
+.vt-points{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:64px}
+.vt-pt{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:28px;
+  transition:transform .35s,border-color .35s;
+}
+.vt-pt:hover{transform:translateY(-2px);border-color:var(--gold)}
+.vt-pt-no{font-family:var(--serif);font-size:28px;font-weight:500;color:var(--gold);line-height:1;margin-bottom:14px}
+.vt-pt-h{font-family:var(--serif-zh);font-size:17px;font-weight:600;color:var(--ink);margin-bottom:10px}
+.vt-pt-d{font-family:var(--sans);font-size:13px;color:var(--muted);line-height:1.75}
+@media(max-width:880px){.vt-hd{grid-template-columns:1fr;gap:32px}.vt-points{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.vt-points{grid-template-columns:1fr}}
+
+/* ===== Color System ===== */
+.cs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px}
+.cs{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  overflow:hidden;
+}
+.cs-swatch{aspect-ratio:1.4/1;display:block}
+.cs-info{padding:18px 18px 22px}
+.cs-name{font-family:var(--serif);font-size:18px;font-weight:500;color:var(--ink);margin-bottom:4px}
+.cs-role{font-family:var(--sans);font-size:11px;color:var(--muted);margin-bottom:12px;letter-spacing:0.04em}
+.cs-hex{font-family:'SF Mono','JetBrains Mono',monospace;font-size:11px;color:var(--ink-soft);letter-spacing:0.08em}
+@media(max-width:780px){.cs-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ===== One More Thing ===== */
+.omt{background:var(--ink);color:var(--bg);position:relative;overflow:hidden;border-bottom:none}
+.omt::before{
+  content:"";position:absolute;width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(14,92,80,.3),transparent 70%);
+  top:-200px;left:-200px;filter:blur(60px);
+}
+.omt .sec-tag{color:var(--gold)}
+.omt .sec-tag::before{background:var(--gold)}
+.omt-body{display:grid;grid-template-columns:1fr 1.2fr;gap:64px;align-items:center;position:relative;z-index:2}
+.omt-title{font-family:var(--serif-zh);font-size:clamp(38px,5vw,68px);font-weight:600;line-height:1.1;letter-spacing:-0.01em;margin-bottom:20px}
+.omt-title em{color:var(--gold);font-style:italic;font-weight:500}
+.omt-sub{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--shell);margin-bottom:32px}
+.omt-d{font-family:var(--serif-zh);font-size:15.5px;line-height:1.95;color:rgba(245,244,237,0.75);margin-bottom:36px}
+.omt-d b{color:var(--bg)}
+.omt-side{
+  background:rgba(245,244,237,0.05);border:1px solid rgba(184,146,84,0.3);
+  border-radius:var(--r);padding:36px;
+}
+.omt-side-cap{font-family:var(--sans);font-size:11px;letter-spacing:0.3em;color:var(--gold);text-transform:uppercase;margin-bottom:18px;font-weight:600}
+.omt-side-row{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(245,244,237,0.1);font-family:var(--serif-zh);font-size:14px}
+.omt-side-row:last-child{border-bottom:none}
+.omt-side-row .k{color:rgba(245,244,237,0.6)}
+.omt-side-row .v{color:var(--bg);font-weight:500}
+@media(max-width:880px){.omt-body{grid-template-columns:1fr;gap:40px}}
+
+/* ===== 标签云 ===== */
+.cloud{padding:80px 0;border-bottom:1px solid var(--line-soft);overflow:hidden;background:var(--bg-soft)}
+.cloud-row{display:flex;gap:20px;white-space:nowrap;width:max-content;animation:slide 60s linear infinite}
+.cloud-row.r2{animation-duration:80s;animation-direction:reverse;margin-top:14px}
+.cloud-row.r3{animation-duration:70s;margin-top:14px}
+.cloud-row span{
+  display:inline-block;padding:11px 22px;border-radius:30px;
+  background:var(--bg);border:1px solid var(--line);
+  font-family:var(--sans);font-size:13px;color:var(--ink-soft);
+  letter-spacing:0.04em;
+}
+.cloud-row span.em{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cloud-row span.gold{background:var(--gold-soft);color:var(--ink);border-color:var(--gold)}
+.cloud-row span.green{background:var(--emerald-soft);color:var(--emerald);border-color:var(--emerald);font-weight:600}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ===== 联系 ===== */
+.contact{padding:140px 0 100px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:64px;align-items:start}
+.contact-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:48px 40px;
+  transition:transform .35s,border-color .35s,box-shadow .35s;
+}
+.contact-card:hover{transform:translateY(-4px);border-color:var(--emerald);box-shadow:0 26px 60px -30px rgba(14,92,80,.18)}
+.contact-cap{font-family:var(--sans);font-size:11px;letter-spacing:0.3em;color:var(--emerald);font-weight:600;text-transform:uppercase;margin-bottom:24px}
+.contact-h{font-family:var(--serif-zh);font-size:18px;color:var(--ink);font-weight:600;margin-bottom:8px}
+.contact-v{
+  font-family:var(--serif);font-size:clamp(26px,2.8vw,38px);font-weight:500;color:var(--emerald);
+  word-break:break-all;margin-bottom:16px;
+  display:inline-flex;align-items:center;gap:14px;
+  transition:color .25s;
+}
+.contact-card:hover .contact-v{color:var(--ink)}
+.contact-v .arrow{display:inline-block;transition:transform .3s}
+.contact-card:hover .contact-v .arrow{transform:translate(4px,-4px)}
+.contact-hint{font-family:var(--sans);font-size:13px;color:var(--muted)}
+@media(max-width:880px){.contact-grid{grid-template-columns:1fr;gap:24px}}
+
+/* ===== Footer ===== */
+footer{
+  padding:48px 0 40px;
+  text-align:center;
+  border-top:1px solid var(--line);
+  background:var(--bg);
+}
+footer .f-brand{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--ink);margin-bottom:8px}
+footer .f-meta{font-family:var(--sans);font-size:12px;color:var(--muted);letter-spacing:0.06em}
+footer .f-meta a{color:var(--emerald);border-bottom:1px solid var(--emerald)}
+
+/* ===== 进度条 ===== */
+.progress-bar{
+  position:fixed;top:0;left:0;height:2px;
+  background:linear-gradient(90deg,var(--emerald),var(--gold));
+  z-index:101;width:0%;transition:width .08s linear;
+}
+
+/* ===== 鼠标光晕 ===== */
+.cursor-glow{
+  position:fixed;pointer-events:none;z-index:99;
+  width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(circle,rgba(14,92,80,0.08),transparent 70%);
+  left:-1000px;top:-1000px;
+  mix-blend-mode:multiply;
+}
+@media(hover:none){.cursor-glow{display:none}}
+
+@media(max-width:780px){
+  section{padding:90px 0}
+  .container{padding:0 22px}
+}
+
+/* ===== 新首页：动态粒子首屏 ===== */
+.particle-hero{
+  position:relative;
+  min-height:100vh;
+  display:grid;
+  align-items:center;
+  padding:104px clamp(22px,10vw,190px) 58px;
+  overflow:hidden;
+  border-bottom:none;
+  isolation:isolate;
+  background:
+    radial-gradient(circle at 78% 24%,rgba(229,185,90,.25),transparent 22rem),
+    radial-gradient(circle at 17% 82%,rgba(127,234,215,.18),transparent 26rem),
+    linear-gradient(135deg,#0b3e38 0%,#06806f 46%,#06352f 100%);
+  color:#effcf7;
+}
+.particle-hero canvas,.particle-noise,.particle-vignette,.particle-data,.particle-fabric{
+  position:absolute;inset:0;pointer-events:none;
+}
+.particle-hero canvas{z-index:-4;width:100%;height:100%}
+.particle-fabric{
+  z-index:-3;opacity:.72;
+  background:
+    radial-gradient(ellipse at 74% 58%,rgba(245,220,176,.24),transparent 20rem),
+    linear-gradient(155deg,transparent 0 48%,rgba(246,242,225,.13) 49%,rgba(246,242,225,.26) 58%,transparent 67%);
+  filter:saturate(1.1);
+  transform:skewY(-5deg) translateY(10%);
+}
+.particle-fabric::before,.particle-fabric::after{
+  content:"";position:absolute;right:-14%;bottom:-14%;
+  width:82%;height:42%;border-radius:58% 42% 0 0;
+  background:
+    repeating-radial-gradient(circle at 30px 30px,rgba(209,168,79,.78) 0 9px,transparent 10px 38px),
+    linear-gradient(100deg,rgba(255,255,255,.52),rgba(218,242,235,.2));
+  mask-image:radial-gradient(ellipse at center,#000 0 52%,transparent 72%);
+  animation:particleCloth 12s ease-in-out infinite alternate;
+}
+.particle-fabric::after{
+  right:12%;bottom:-22%;width:72%;height:34%;opacity:.58;
+  animation-duration:15s;animation-direction:alternate-reverse;
+}
+.particle-data{
+  z-index:-2;overflow:hidden;color:rgba(238,252,247,.34);
+  font-family:"SFMono-Regular",Consolas,monospace;font-size:17px;line-height:1;
+}
+.particle-data span{
+  position:absolute;top:-10%;animation:particleRain linear infinite;
+  opacity:0;white-space:nowrap;text-shadow:0 0 16px rgba(127,234,215,.42);
+}
+.particle-noise{
+  z-index:-1;opacity:.13;mix-blend-mode:soft-light;
+  background-image:
+    linear-gradient(0deg,transparent 24%,rgba(255,255,255,.12) 25%,transparent 26%),
+    linear-gradient(90deg,transparent 24%,rgba(255,255,255,.12) 25%,transparent 26%);
+  background-size:13px 13px;
+}
+.particle-vignette{
+  z-index:0;
+  background:
+    linear-gradient(90deg,rgba(5,27,24,.72),rgba(5,27,24,.12) 52%,rgba(5,27,24,.22)),
+    linear-gradient(0deg,rgba(5,27,24,.7),transparent 42%,rgba(5,27,24,.08));
+}
+.particle-copy{
+  position:relative;z-index:2;max-width:1180px;
+  text-shadow:0 8px 32px rgba(0,0,0,.22);
+}
+.particle-eyebrow{
+  display:inline-flex;align-items:center;gap:18px;
+  margin-bottom:clamp(22px,3.2vw,42px);
+  font-size:clamp(18px,1.8vw,31px);font-weight:500;
+  color:#effcf7;letter-spacing:.12em;animation:particleRise .9s .12s ease both;
+}
+.particle-eyebrow .dot{
+  width:6px;height:6px;border-radius:999px;background:#f3efe2;
+  box-shadow:0 0 0 8px rgba(239,252,247,.12);
+}
+.particle-copy h1{
+  max-width:1120px;margin-bottom:clamp(34px,4.6vw,70px);
+  color:#effcf7;font-family:var(--sans);font-size:clamp(50px,5.2vw,92px);
+  font-weight:300;line-height:1.17;letter-spacing:0;
+  animation:particleRise 1s .26s ease both;
+}
+.particle-intro{
+  max-width:1380px;display:grid;gap:22px;
+  color:rgba(247,253,250,.88);
+  font-size:clamp(24px,2.55vw,42px);font-weight:400;line-height:1.7;
+  animation:particleRise 1s .43s ease both;
+}
+.particle-intro b{font-weight:650;color:#fff}
+.particle-hud{
+  position:absolute;right:clamp(20px,4vw,68px);bottom:clamp(18px,4vw,58px);
+  z-index:2;display:grid;grid-template-columns:repeat(3,auto);gap:10px;
+  color:rgba(239,252,247,.78);font-family:"SFMono-Regular",Consolas,monospace;
+  font-size:12px;letter-spacing:.08em;
+}
+.particle-hud span{
+  min-width:74px;padding:8px 10px;border:1px solid rgba(239,252,247,.22);
+  background:rgba(6,42,37,.28);backdrop-filter:blur(14px);text-align:center;
+}
+@keyframes particleRise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes particleRain{
+  0%{transform:translate3d(0,-12vh,0) rotate(-2deg);opacity:0}
+  12%,72%{opacity:1}
+  100%{transform:translate3d(var(--drift),115vh,0) rotate(3deg);opacity:0}
+}
+@keyframes particleCloth{
+  from{transform:translate3d(-1.5%,1%,0) rotate(-2deg)}
+  to{transform:translate3d(2%,-1%,0) rotate(2deg)}
+}
+@media(max-width:780px){
+  .particle-hero{padding:96px 24px 54px}
+  .particle-eyebrow{align-items:flex-start;flex-wrap:wrap;gap:10px;font-size:17px}
+  .particle-copy h1{max-width:8em;margin-bottom:44px;font-size:47px;line-height:1.2}
+  .particle-intro{gap:16px;font-size:24px;line-height:1.68}
+  .particle-hud{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- ============ Nav ============ -->
+<nav class="top" id="topNav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-brand">
+      <span class="dot"></span>
+      嘿哈土豆<span class="sub">· 求职中</span>
+    </a>
+    <div class="nav-links">
+      <a href="#overview">个人概览</a>
+      <a href="#capability">核心能力</a>
+      <a href="#featured">主力项目</a>
+      <a href="#works">核心作品</a>
+      <a href="#lab">学习现场</a>
+      <a href="#contact">联系</a>
+    </div>
+    <a href="#contact" class="nav-cta">GET IN TOUCH ↗</a>
+  </div>
+</nav>
+
+<!-- ============ Hero ============ -->
+<header class="particle-hero" id="top">
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+  <div class="particle-fabric" aria-hidden="true"></div>
+  <div class="particle-data" id="particleData" aria-hidden="true"></div>
+  <div class="particle-noise" aria-hidden="true"></div>
+  <div class="particle-vignette" aria-hidden="true"></div>
+
+  <div class="particle-copy">
+    <p class="particle-eyebrow">
+      <span>AI 产品</span>
+      <span class="dot" aria-hidden="true"></span>
+      <span>项目复盘</span>
+      <span class="dot" aria-hidden="true"></span>
+      <span>能力沉淀</span>
+    </p>
+    <h1>关注 AI，也关注真实场景。</h1>
+    <div class="particle-intro">
+      <p><b>海南大学 211 本科</b>，正在学习和尝试用 AI 把想法落地。</p>
+      <p>这里保留的是我做过的项目结果、页面结构和复盘记录，也记录我对产品判断、用户反馈和交付能力的持续校准。</p>
+    </div>
+  </div>
+
+  <div class="particle-hud" aria-hidden="true">
+    <span>PROJECT</span>
+    <span>ABILITY</span>
+    <span>REVIEW</span>
+    <span>AI FLOW</span>
+    <span>UX LOG</span>
+    <span>RESULT</span>
+  </div>
+</header>
+
+<!-- ============ 个人概览 ============ -->
+<section id="overview">
+  <div class="container">
+    <div class="sec-tag reveal"><span class="num">01</span> · OVERVIEW · 个人概览</div>
+    <h2 class="sec-title reveal">在 <span class="em">AI 产品</span>、<span class="gold">大模型实战</span> 与 PM 一线持续交付成果的记录。</h2>
+    <div class="overview-grid">
+      <div class="overview-stack reveal d1">
+        <div class="ov-card">
+          <div class="ov-corner">A</div>
+          <div class="ov-num">1.5<span class="suf">年</span></div>
+          <div class="ov-cap">PM 一线经验</div>
+          <div class="ov-tags">
+            <span>上市公司</span><span>需求拆解</span><span>200万+ 用户</span><span>从0到1</span>
+          </div>
+        </div>
+        <div class="ov-card">
+          <div class="ov-corner">B</div>
+          <div class="ov-num">3<span class="suf">个</span></div>
+          <div class="ov-cap">独立完成产品</div>
+          <div class="ov-tags">
+            <span>医疗 PRD</span><span>家庭健康</span><span>陪伴 App</span><span>多智能体</span>
+          </div>
+        </div>
+        <div class="ov-card">
+          <div class="ov-corner">C</div>
+          <div class="ov-num">7+</div>
+          <div class="ov-cap">覆盖能力域</div>
+          <div class="ov-tags">
+            <span>RAG</span><span>多智能体</span><span>区块链溯源</span><span>OCR+LLM</span><span>用户研究</span>
+          </div>
+        </div>
+        <div class="ov-card">
+          <div class="ov-corner">AI</div>
+          <div class="ov-num">2026</div>
+          <div class="ov-cap">聚焦大模型方向</div>
+          <div class="ov-tags">
+            <span>Agent</span><span>可信 AI</span><span>Vibe Coding</span><span>PRD</span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal d2">
+        <div style="font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold);margin-bottom:18px;">A Brief.</div>
+        <p style="font-family:var(--serif-zh);font-size:16.5px;line-height:1.95;color:var(--ink-soft);margin-bottom:24px;">
+          我是徐玉欣（嘿哈土豆），海南大学大数据管理与应用专业 2026 届。<b style="color:var(--ink);font-weight:600">通过内推进入上市公司做 PM，做了一年半</b>，期间我做过的功能被 200 多万用户用过——但说实话，那并不是我想做一辈子的事。
+        </p>
+        <p style="font-family:var(--serif-zh);font-size:16.5px;line-height:1.95;color:var(--ink-soft);margin-bottom:24px;">
+          2026 年我重新回到求职市场，目标很明确：<b style="color:var(--emerald);font-weight:600">大模型方向的产品实习 → 大模型 PM 全职</b>。在这之前，我用最近半年时间独立做了三个产品，每一个都试图回答同一个问题——
+        </p>
+        <p style="font-family:var(--serif);font-style:italic;font-size:24px;color:var(--emerald);line-height:1.5;border-left:3px solid var(--gold);padding-left:20px;">
+          "AI 这么聪明了，<br>为什么用户还是不信它？"
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 核心能力 ============ -->
+<section id="capability">
+  <div class="container">
+    <div class="sec-tag reveal"><span class="num">02</span> · CORE CAPABILITY · 核心能力</div>
+    <h2 class="sec-title reveal">从需求到落地，<br>我最能创造价值的<span class="em">五件事</span>。</h2>
+    <p class="sec-lead reveal d1">我把产品经理的能力拆成五个模块：从问题定义、能力设计、智能体工程到验证闭环、用户共情——每一个都对应我做过的真实场景，而不是简历上的关键词。</p>
+
+    <div class="cap-grid">
+      <div class="cap reveal d1">
+        <div class="cap-mono">PM</div>
+        <div class="cap-title">产品定义</div>
+        <div class="cap-desc">把模糊需求拆成场景、链路与边界，输出 PRD、用户故事和验收标准。</div>
+      </div>
+      <div class="cap reveal d2">
+        <div class="cap-mono">AI</div>
+        <div class="cap-title">大模型应用</div>
+        <div class="cap-desc">把 LLM 安进真实场景：多智能体协同、Prompt 工程、模型调度与回退策略。</div>
+      </div>
+      <div class="cap reveal d3">
+        <div class="cap-mono">RG</div>
+        <div class="cap-title">RAG 与可信</div>
+        <div class="cap-desc">外挂知识库、内容核验、溯源链路——让 AI 的答案"敢被采信"。</div>
+      </div>
+      <div class="cap reveal d4">
+        <div class="cap-mono">VC</div>
+        <div class="cap-title">Vibe Coding</div>
+        <div class="cap-desc">独立用 AI 完成可玩 Demo / 工具站 / 概念页，把想法快速跑出来。</div>
+      </div>
+      <div class="cap reveal d5">
+        <div class="cap-mono">UR</div>
+        <div class="cap-title">用户研究</div>
+        <div class="cap-desc">问卷+访谈+横评，把"我觉得"变成"用户说"，再变成"数据看得见"。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Featured Project 01 ============ -->
+<section class="featured" id="featured">
+  <div class="container">
+    <div class="featured-hd">
+      <div>
+        <div class="sec-tag reveal"><span class="num">03</span> · FEATURED PROJECT 01</div>
+        <div class="featured-tagline reveal d1">A 13-page PRD with a sharp belief.</div>
+        <h2 class="featured-title reveal d2">医药多智能体<br><span style="color:var(--emerald)">AI 助手 · PRD V1.1</span></h2>
+      </div>
+      <div class="featured-no reveal">01</div>
+    </div>
+
+    <p class="featured-quote reveal">
+      <em>"让医生敢用的 AI。"</em><br>
+      <span style="font-size:0.78em;color:var(--ink-soft);">——一份 13 页的完整 PRD，三智能体协同 + 区块链溯源，每条结论都能追到源头。</span>
+    </p>
+
+    <div class="featured-body">
+      <div class="featured-desc reveal">
+        <p style="margin-bottom:18px;">这是我求职作品集的主力作品。出发点很简单——<b>医生不敢用现在的医药 AI</b>，因为它会"一本正经地胡说八道"，而医疗场景的错误是有人命的。</p>
+        <p style="margin-bottom:18px;">所以我在 PRD 里没有去堆模型参数，而是回答了一个 PM 最该回答的问题：<b>什么样的产品架构能让医生愿意点"采纳"？</b></p>
+        <p style="margin-bottom:18px;">我的答案是<b>"可信比聪明更重要"</b>——把单次推理拆成三个智能体的协同：问答生成 Agent 给出候选答案，RAG Agent 从 CCKS / PubMed / 自建库里找证据，Verifier Agent 做矛盾检测和拒答兜底。最后用区块链给"查询—证据—结论"做链路存证。</p>
+        <p>用户调研验证：<b>24 份问卷 + 8 场访谈</b>，在 7 题盲评里我的产品拿到 9.2 分，是次优 6.4 分的 1.4 倍。</p>
+      </div>
+
+      <div class="featured-mock reveal d1">
+        <div class="mock-head">
+          <span class="pill">PRD V1.1</span>
+          <span class="v">2026.05 · 13 pages</span>
+        </div>
+        <div class="mock-line"><span class="tag">QA</span><span>用户提问 →</span></div>
+        <div class="mock-line"><span class="arrow">→</span><span>问答 Agent 生成候选答案</span></div>
+        <div class="mock-line"><span class="arrow">→</span><span>RAG Agent · CCKS / PubMed 检索</span></div>
+        <div class="mock-line"><span class="arrow">→</span><span>Verifier Agent 矛盾核验</span></div>
+        <div class="mock-line"><span class="check">✓</span><span>区块链存证 · 全链路溯源</span><span class="blink"></span></div>
+        <div class="mock-meta">
+          <span>VS GPT-3.5 · 通义 · 药智数据</span>
+          <span style="color:var(--emerald);font-weight:600;">9.2 / 10</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pdv-row">
+      <div class="pdv reveal d1">
+        <div class="pdv-no">01</div>
+        <div class="pdv-stage">Problem · 问题重定义</div>
+        <div class="pdv-h">医生不敢用 AI，<br>是因为"幻觉"还是"无证据"？</div>
+        <div class="pdv-d">大部分医药 AI 把问题归到"模型不够准"。我把它重定义为"<b style="color:var(--ink);">答案没有可被验证的证据链</b>"——这是 PM 决策可以撬动的层级。</div>
+      </div>
+      <div class="pdv reveal d2">
+        <div class="pdv-no">02</div>
+        <div class="pdv-stage">Design · 功能取舍</div>
+        <div class="pdv-h">第一版不做全能助手，<br>只做"可被采信的查询"。</div>
+        <div class="pdv-d">三个智能体只解决三件事：<b style="color:var(--ink);">回答 · 找证据 · 矛盾核验</b>。剔除诊断、处方等高风险功能，把边界画在合规线之内。</div>
+      </div>
+      <div class="pdv reveal d3">
+        <div class="pdv-no">03</div>
+        <div class="pdv-stage">Validate · 验证闭环</div>
+        <div class="pdv-h">用真实问卷和横评，<br>看产品链路是否成立。</div>
+        <div class="pdv-d">24 份问卷 + 8 场访谈定义场景；7 题盲评对比通义千问、GPT-3.5、药智数据：<b style="color:var(--emerald);">9.2 vs 6.4 / 5.1 / 4.7</b>，双域命中率 86%。</div>
+      </div>
+    </div>
+
+    <a href="./pharma-prd.pdf" target="_blank" class="featured-cta">查看完整 PRD <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<!-- ============ Capability Map ============ -->
+<section id="capmap" style="background:var(--bg-soft);">
+  <div class="container">
+    <div class="sec-tag reveal"><span class="num">04</span> · CAPABILITY MAP · 它从哪里长出来？</div>
+    <h2 class="sec-title reveal">这份 PRD 不是凭空写的，<br>它从我经历的<span class="em">三个现场</span>里长出来。</h2>
+    <p class="sec-lead reveal d1">这三个入口对应我的<b>PM 一线经验</b>、<b>真实业务感觉</b>和<b>AI 工具链实践</b>。这些经历不是简历摆设——它们就是医药多智能体助手能跑起来的基础。</p>
+
+    <div class="cmap-grid">
+      <div class="cmap reveal d1">
+        <div class="cmap-no">01 <span class="lbl">PM Background</span></div>
+        <div class="cmap-pull">我知道产品<br>最后要回答用户的"敢不敢用"。</div>
+        <div class="cmap-h">1.5 年 PM 一线</div>
+        <div class="cmap-d">在上市公司做了 1.5 年 PM，做过的功能服务 200 万+ 用户。这段经历给我的不是"参数感"，而是<b style="color:var(--ink);">对真实用户取舍的直觉</b>——医生不会因为模型准就放心，他要的是"我点采纳之后出事谁负责"的链路。</div>
+      </div>
+      <div class="cmap reveal d2">
+        <div class="cmap-no">02 <span class="lbl">Field Evidence</span></div>
+        <div class="cmap-pull">真实业务看的，<br>从来不只是图表好不好看。</div>
+        <div class="cmap-h">200 万+ 用户实战</div>
+        <div class="cmap-d">在做用户增长、留存、内容运营的过程中，我接触过功能转化、客诉处理、A/B 数据复盘。这些让我明白：<b style="color:var(--ink);">PRD 是写给开发看的，但产品是给那些不读 PRD 的人用的</b>。</div>
+      </div>
+      <div class="cmap reveal d3">
+        <div class="cmap-no">03 <span class="lbl">AI Orchestration</span></div>
+        <div class="cmap-pull">我学到的是<br>怎么"带着 AI 干活"。</div>
+        <div class="cmap-h">独立完成 3 个产品</div>
+        <div class="cmap-d">从 PRD 到 Vibe Coding 跑通的 Demo，我训练的是：<b style="color:var(--ink);">如何拆任务、写指令、审结果、迭代输出</b>。医药多智能体助手正是在这种"人定义问题、AI 执行与协作"的模式中长出来的。</div>
+      </div>
+    </div>
+
+    <div class="cmap-combine reveal">
+      <div class="lbl">Combined Capability</div>
+      <div class="name"><b>医药多智能体助手</b> · <span class="em">A Trustworthy PRD</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 核心作品（双卡） ============ -->
+<section id="works">
+  <div class="container">
+    <div class="sec-tag reveal"><span class="num">05</span> · SELECTED WORKS · 另外两个独立产品</div>
+    <h2 class="sec-title reveal">三个产品，<br>三种"<span class="em">可信</span>"的实现方式。</h2>
+    <p class="sec-lead reveal d1">医疗场景里"可信"是<b>可溯源</b>，家庭场景里"可信"是<b>可对比</b>，陪伴场景里"可信"是<b>可靠不伤人</b>。一个 PM 视角的横切。</p>
+
+    <div class="core-grid">
+      <article class="core reveal d1" onclick="window.open('./health-timeline/','_blank')">
+        <div class="core-cap">
+          <span class="no">02</span>
+          <span>· 概念站 · 可玩 Demo · 家庭健康</span>
+        </div>
+        <div class="core-tagline">For my parents, and yours.</div>
+        <div class="core-title">Health Timeline<br>健康时间轴</div>
+        <p class="core-desc">
+          从一个真实痛点出发——<b>"我爸妈攒了一抽屉化验单，看不懂数字，也不知道和上次比是好是坏"</b>。拍照 → OCR 结构化 → 大白话解读 → 跨年份趋势 → 自然语言问答。
+        </p>
+        <div class="core-stack">
+          <span>OCR + LLM</span><span>家庭档案</span><span>数据可视化</span><span>合规边界</span><span>本地优先</span>
+        </div>
+        <a class="core-link" href="./health-timeline/" target="_blank" onclick="event.stopPropagation()">体验 Demo <span>→</span></a>
+
+        <div class="core-visual">
+          <div style="display:flex;justify-content:space-between;font-family:var(--sans);font-size:11px;color:var(--muted);margin-bottom:12px;">
+            <span>2026.06.10 · 体检中心</span><span>📷</span>
+          </div>
+          <div style="font-family:var(--serif-zh);font-weight:600;color:var(--ink);margin-bottom:10px;">血脂四项</div>
+          <div class="vh-row"><span>总胆固醇</span><span class="v up">5.8 ↑</span></div>
+          <div class="vh-row"><span>低密度脂蛋白</span><span class="v up">3.6 ↑</span></div>
+          <div class="vh-row"><span>甘油三酯</span><span class="v ok">1.4 ✓</span></div>
+          <div class="vh-trend">
+            <div style="font-family:var(--sans);font-size:11px;color:var(--muted);margin-bottom:6px;">📈 总胆固醇 · 5 次趋势</div>
+            <svg viewBox="0 0 200 50" preserveAspectRatio="none">
+              <polyline points="10,38 60,32 110,26 160,22 190,12" fill="none" stroke="#0E5C50" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="10" cy="38" r="2.4" fill="#0E5C50"/>
+              <circle cx="60" cy="32" r="2.4" fill="#0E5C50"/>
+              <circle cx="110" cy="26" r="2.4" fill="#0E5C50"/>
+              <circle cx="160" cy="22" r="2.4" fill="#0E5C50"/>
+              <circle cx="190" cy="12" r="3.5" fill="#B89254"/>
+            </svg>
+          </div>
+        </div>
+      </article>
+
+      <article class="core reveal d2" onclick="window.open('./yangzhini/','_blank')">
+        <div class="core-cap">
+          <span class="no">03</span>
+          <span>· 概念站 · 可玩 Demo · 陪伴 / 习惯</span>
+        </div>
+        <div class="core-tagline">No punishment, only growth.</div>
+        <div class="core-title">养只你<br>陪伴打卡</div>
+        <p class="core-desc">
+          最初想用<b>"卡路里超标 → 宠物变胖"</b>做强反馈。在 PM 视角的方案评审里我推翻了自己——<b>减肥用户已经被现实惩罚够了</b>。最终改为"任务完成度 → 宠物升级 / 解锁服装"的全正向机制。
+        </p>
+        <div class="core-stack">
+          <span>情感化设计</span><span>正向反馈</span><span>番茄钟</span><span>角色养成</span><span>用户研究</span>
+        </div>
+        <a class="core-link" href="./yangzhini/" target="_blank" onclick="event.stopPropagation()">体验 Demo <span>→</span></a>
+
+        <div class="core-visual">
+          <div class="vp-card">
+            <div class="vp-emoji">🐱</div>
+            <div class="vp-name">小橘</div>
+            <div class="vp-stat">今天完成 3/5 任务 · 元气满满</div>
+            <div class="vp-bar"><div class="vp-bar-fill"></div></div>
+            <div class="vp-energy">能量 39 / 60 ⚡</div>
+          </div>
+          <div style="margin-top:16px;font-family:var(--serif);font-style:italic;font-size:14px;color:var(--muted);text-align:center;">"不伤人的反馈，比反馈本身更重要。"</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 其他经历 ============ -->
+<section class="others" id="others">
+  <div class="container">
+    <div class="sec-tag reveal"><span class="num">06</span> · OTHER EXPERIENCES · 也很重要的三件事</div>
+    <h2 class="sec-title reveal">不写在简历上，<br>但都改写过我的<span class="em">产品观</span>。</h2>
+
+    <div class="other-grid">
+      <div class="other reveal d1">
+        <div class="other-h-en">Pharma-chain — National Innovation Cup</div>
+        <div class="other-h-zh">国创赛参赛 · 药链通</div>
+        <p class="other-d">医药多智能体助手的"国创赛扩展版"。AB 跨域三智能体（国内 A 域 + 国外 B 域 + 综合裁决 C）+ 区块链溯源 + 处方药与美妆品双品类。已完成 16 页正式答辩 PPT。</p>
+        <div class="other-meta"><span>2026 · NATIONAL INNOVATION</span><span style="color:var(--emerald);">进行中</span></div>
+      </div>
+      <div class="other reveal d2">
+        <div class="other-h-en">Multi-disease Health Analysis Thesis</div>
+        <div class="other-h-zh">本科毕业论文与答辩</div>
+        <p class="other-d">《融合统计分析与机器学习的多疾病健康数据分析与风险预测研究》——围绕中风、心脏病、肝硬化的风险预测。已完成 20 页答辩 PPT，6 月顺利答辩。</p>
+        <div class="other-meta"><span>2026.06 · HAINAN UNIVERSITY</span><span style="color:var(--emerald);">已答辩</span></div>
+      </div>
+      <div class="other reveal d3">
+        <div class="other-h-en">Listed Company PM · 1.5 yrs</div>
+        <div class="other-h-zh">上市公司 PM · 一年半</div>
+        <p class="other-d">通过内推进入上市公司任产品经理，负责的功能服务 200 万+ 用户。期间训练了我看真实业务、写可执行 PRD、和开发吵架而不失风度的能力——也让我决定要做自己真正相信的产品。</p>
+        <div class="other-meta"><span>EX-PM · 2023 – 2024</span><span style="color:var(--gold);">200万+ 用户</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AI Mutual Learning Lab ============ -->
+<section class="lab" id="lab">
+  <div class="container">
+    <div class="sec-tag reveal"><span class="num">07</span> · AI MUTUAL LEARNING LAB</div>
+    <h2 class="sec-title reveal">我和大模型互相训练的<br><span class="em">三个现场</span>。</h2>
+    <p class="sec-lead reveal d1">从产品定义、智能体工程到 Vibe Coding，我在和 AI 协作的过程中学会的不是"调 prompt"——而是<b>怎么定义问题、控制输出、审查结果，并把想法推进成作品</b>。</p>
+
+    <div class="lab-grid">
+      <div class="lab-item reveal d1">
+        <div class="lab-cap">Lab 01 · PM Thinking</div>
+        <div class="lab-pull">产品思维<br><b>不是写功能列表</b><br>而是定义问题。</div>
+        <div class="lab-d">医药多智能体的 PRD 里我刻意不写"集成 X 模型"，而是写"对医生这一类用户，在咨询场景里，什么样的回答是可被采信的"。AI 能加速 PRD 写作，但定义问题这一步，AI 帮不了我。</div>
+        <div class="lab-from">FROM · 一份 13 页 PRD</div>
+      </div>
+      <div class="lab-item reveal d2">
+        <div class="lab-cap">Lab 02 · Multi-Agent Engineering</div>
+        <div class="lab-pull">不想只会用 AI，<br><b>还想会设计 AI 之间的协作。</b></div>
+        <div class="lab-d">从单 Agent 到三智能体协同，我学的是"什么任务该分给谁"、"它们之间怎么对账"、"出错时谁兜底"。CCKS + PubMed 的双域 RAG、Verifier 的矛盾检测——这些都是 PM 视角的工程取舍。</div>
+        <div class="lab-from">FROM · 药链通 国创赛架构设计</div>
+      </div>
+      <div class="lab-item reveal d3">
+        <div class="lab-cap">Lab 03 · Vibe Coding</div>
+        <div class="lab-pull">我造出了自己的<br><b>赛博马缰</b>。</div>
+        <div class="lab-d">我把 ChatGPT / Claude / Codex / Cursor 组织成一条工作流：有人负责判断，有人负责执行，有人负责审计。Health Timeline、养只你两个 Demo 都是这条工作流的产物——<b>从想法到可玩页面，最短 4 小时</b>。</div>
+        <div class="lab-from">FROM · 两个可玩 Demo</div>
+      </div>
+    </div>
+
+    <p class="lab-foot reveal">"我训练 AI 的同时，AI 也在训练我更清楚地定义问题。"</p>
+  </div>
+</section>
+
+<!-- ============ Visual Thinking ============ -->
+<section id="visual">
+  <div class="container">
+    <div class="sec-tag reveal"><span class="num">08</span> · VISUAL THINKING</div>
+    <div class="vt-hd">
+      <div>
+        <h2 class="sec-title reveal" style="margin-bottom:0;">为什么这个网页<br>本身也是一个<span class="em">作品</span>？</h2>
+        <p style="font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold);margin-top:18px;" class="reveal d1">审美属于信息组织能力的一部分。</p>
+      </div>
+      <div class="vt-body reveal d2">
+        <p>视觉的目标很明确：<b>让信息被看见、被理解、被相信</b>。</p>
+        <p>这个网页本身也是一次产品练习。我在其中统一色彩、字体、留白、动效、章节叙事和阅读节奏，让每一个项目卡片都有自己的<em>气质</em>。</p>
+        <p>对一个 PM 来说，作品集不是"放产物的仓库"，而是<b>一次完整的信息组织演示</b>——你能看到我怎么定义读者、怎么排顺序、怎么取舍内容，怎么用形式承载内容。</p>
+        <p>从字号、行高、模块间距，到 hover 动效、章节过渡、滚动节奏——这些都不是为了好看，是为了让你读完这一页之后，<em>愿意点开 PRD 看下一页</em>。</p>
+      </div>
+    </div>
+
+    <div class="vt-points">
+      <div class="vt-pt reveal d1">
+        <div class="vt-pt-no">01</div>
+        <div class="vt-pt-h">色彩管理</div>
+        <div class="vt-pt-d">珍珠米作底色 / 深森林做正文 / 翠绿做强调 / 香槟金只做局部高光与细线。冷暖各占一头，避免视觉疲劳。</div>
+      </div>
+      <div class="vt-pt reveal d2">
+        <div class="vt-pt-no">02</div>
+        <div class="vt-pt-h">叙事节奏</div>
+        <div class="vt-pt-d">从概览 → 能力 → 主力项目 → 它从哪长出来 → 其他作品 → 学习现场 → 视觉思考 → 联系。一个有起承转合的产品故事。</div>
+      </div>
+      <div class="vt-pt reveal d3">
+        <div class="vt-pt-no">03</div>
+        <div class="vt-pt-h">信息层级</div>
+        <div class="vt-pt-d">字号、留白、位置和动效共同决定读者先看到什么。Featured Project 用最大字号 + 三段式拆解，是因为我希望它被读完。</div>
+      </div>
+      <div class="vt-pt reveal d4">
+        <div class="vt-pt-no">04</div>
+        <div class="vt-pt-h">交互叙事</div>
+        <div class="vt-pt-d">滚动入场、hover 微动画、章节渐显——动效幅度很小，但每一处都试图把"被动浏览"变成"主动阅读"。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Color System ============ -->
+<section id="colors" style="background:var(--bg-soft);">
+  <div class="container">
+    <div class="sec-tag reveal"><span class="num">09</span> · LIVE COLOR SYSTEM · 网页调色盘</div>
+    <h2 class="sec-title reveal">这些颜色<br>直接来自当前 CSS。</h2>
+    <p class="sec-lead reveal d1">用来控制背景、正文、强调和局部高光——每一个都有自己的职责。</p>
+
+    <div class="cs-grid">
+      <div class="cs reveal d1"><div class="cs-swatch" style="background:#F5F4ED"></div><div class="cs-info"><div class="cs-name">Pearl Linen</div><div class="cs-role">页面底色 / 大面积留白</div><div class="cs-hex">#F5F4ED</div></div></div>
+      <div class="cs reveal d1"><div class="cs-swatch" style="background:#1A2622"></div><div class="cs-info"><div class="cs-name">Forest Ink</div><div class="cs-role">正文主色 / 深色章节</div><div class="cs-hex">#1A2622</div></div></div>
+      <div class="cs reveal d2"><div class="cs-swatch" style="background:#0E5C50"></div><div class="cs-info"><div class="cs-name">Emerald</div><div class="cs-role">链接强调 / hover 反馈</div><div class="cs-hex">#0E5C50</div></div></div>
+      <div class="cs reveal d2"><div class="cs-swatch" style="background:#B89254"></div><div class="cs-info"><div class="cs-name">Champagne Gold</div><div class="cs-role">编号 / 细线 / 高光</div><div class="cs-hex">#B89254</div></div></div>
+      <div class="cs reveal d3"><div class="cs-swatch" style="background:#ECE9DD"></div><div class="cs-info"><div class="cs-name">Sand Mist</div><div class="cs-role">卡片底色 / 雾面模块</div><div class="cs-hex">#ECE9DD</div></div></div>
+      <div class="cs reveal d3"><div class="cs-swatch" style="background:#E4EEEB"></div><div class="cs-info"><div class="cs-name">Mint Whisper</div><div class="cs-role">浅绿块面 / 柔和背景</div><div class="cs-hex">#E4EEEB</div></div></div>
+      <div class="cs reveal d4"><div class="cs-swatch" style="background:#E4CFB8"></div><div class="cs-info"><div class="cs-name">Shell Blush</div><div class="cs-role">暖调辅助 / 轻微柔化</div><div class="cs-hex">#E4CFB8</div></div></div>
+      <div class="cs reveal d4"><div class="cs-swatch" style="background:#7A857F"></div><div class="cs-info"><div class="cs-name">Stone Sage</div><div class="cs-role">次要文字 / 元信息</div><div class="cs-hex">#7A857F</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ One More Thing ============ -->
+<section class="omt" id="omt">
+  <div class="container">
+    <div class="sec-tag reveal" style="color:var(--gold);"><span class="num" style="color:var(--shell)">10</span> · ONE MORE THING</div>
+    <div class="omt-body">
+      <div class="reveal">
+        <div class="omt-sub">A national-level project on the way.</div>
+        <h2 class="omt-title"><em>药链通</em><br>处方药与美妆品<br>全场景安全电商。</h2>
+        <p class="omt-d">医药多智能体助手的"国创赛升级版"——把 AB 跨域三智能体扩展到<b>处方药 + 美妆品</b>双品类，加上<b>区块链溯源底座</b>，目标是把"查询是否可信"延展到"商品流通是否可信"。一个从 PRD 到产业级方案的演化。</p>
+        <p class="omt-d" style="color:var(--gold);font-style:italic;font-family:var(--serif);font-size:18px;">从"医生敢用 AI"，到"消费者敢买药"。</p>
+      </div>
+      <div class="omt-side reveal d1">
+        <div class="omt-side-cap">Project Spec</div>
+        <div class="omt-side-row"><span class="k">项目名称</span><span class="v">药链通</span></div>
+        <div class="omt-side-row"><span class="k">参赛赛道</span><span class="v">国创赛 / 高教主赛道</span></div>
+        <div class="omt-side-row"><span class="k">核心架构</span><span class="v">AB 跨域 + 三智能体</span></div>
+        <div class="omt-side-row"><span class="k">底层技术</span><span class="v">区块链溯源 + 双 RAG</span></div>
+        <div class="omt-side-row"><span class="k">品类范围</span><span class="v">处方药 + 美妆品</span></div>
+        <div class="omt-side-row"><span class="k">交付物</span><span class="v">PRD · 16 页答辩 PPT</span></div>
+        <div class="omt-side-row"><span class="k">当前状态</span><span class="v" style="color:var(--gold);">备战终审</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 标签云 ============ -->
+<div class="cloud">
+  <div class="cloud-row">
+    <span class="em">大模型方向 PM</span><span>多智能体协作</span><span class="gold">RAG · CCKS · PubMed</span><span>Verifier Agent</span><span class="green">可信比聪明更重要</span><span>区块链溯源</span><span>边界比能力更重要</span><span class="em">被验证比被惊艳更重要</span><span>13 页 PRD</span><span>用户研究</span><span class="gold">24 问卷 + 8 访谈</span><span>盲评 9.2 / 10</span>
+    <span class="em">大模型方向 PM</span><span>多智能体协作</span><span class="gold">RAG · CCKS · PubMed</span><span>Verifier Agent</span><span class="green">可信比聪明更重要</span><span>区块链溯源</span><span>边界比能力更重要</span><span class="em">被验证比被惊艳更重要</span><span>13 页 PRD</span><span>用户研究</span><span class="gold">24 问卷 + 8 访谈</span><span>盲评 9.2 / 10</span>
+  </div>
+  <div class="cloud-row r2">
+    <span>Health Timeline</span><span class="em">OCR + LLM</span><span>家庭健康档案</span><span>跨年趋势</span><span class="green">本地优先 · 合规</span><span>大白话解读</span><span>养只你</span><span class="gold">正向反馈机制</span><span>角色养成</span><span>番茄钟</span><span class="em">情感化设计</span><span>不伤人的产品</span>
+    <span>Health Timeline</span><span class="em">OCR + LLM</span><span>家庭健康档案</span><span>跨年趋势</span><span class="green">本地优先 · 合规</span><span>大白话解读</span><span>养只你</span><span class="gold">正向反馈机制</span><span>角色养成</span><span>番茄钟</span><span class="em">情感化设计</span><span>不伤人的产品</span>
+  </div>
+  <div class="cloud-row r3">
+    <span class="gold">海南大学 2026 届</span><span>大数据管理与应用</span><span class="em">1.5 年 PM 经验</span><span>200 万+ 用户</span><span>Vibe Coding</span><span class="green">AI 工作流</span><span>Prompt 工程</span><span>需求拆解</span><span>用户访谈</span><span>横评对比</span><span class="em">国创赛 · 药链通</span><span>2026 春招在即</span>
+    <span class="gold">海南大学 2026 届</span><span>大数据管理与应用</span><span class="em">1.5 年 PM 经验</span><span>200 万+ 用户</span><span>Vibe Coding</span><span class="green">AI 工作流</span><span>Prompt 工程</span><span>需求拆解</span><span>用户访谈</span><span>横评对比</span><span class="em">国创赛 · 药链通</span><span>2026 春招在即</span>
+  </div>
+</div>
+
+<!-- ============ 联系 ============ -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="sec-tag reveal"><span class="num">11</span> · GET IN TOUCH · 联系我</div>
+    <h2 class="sec-title reveal">如果你看到这里，<br>很可能我们能<span class="em">聊点什么</span>。</h2>
+    <p class="sec-lead reveal d1">期待参与<b>大模型方向产品实习 / 全职机会</b>。无论是 offer、面试、还是单纯聊聊"AI 这么聪明了用户为什么还不信它"，都欢迎。</p>
+
+    <div class="contact-grid">
+      <a class="contact-card reveal d1" href="mailto:1191091728@qq.com">
+        <div class="contact-cap">EMAIL · 最常用</div>
+        <div class="contact-h">邮箱（工作日 24h 内必回）</div>
+        <div class="contact-v">1191091728@qq.com <span class="arrow">↗</span></div>
+        <div class="contact-hint">含项目细节、过往作品、完整简历，均可邮件索取</div>
+      </a>
+      <a class="contact-card reveal d2" href="mailto:1191091728@qq.com?subject=Resume Request · 嘿哈土豆">
+        <div class="contact-cap">RESUME · 简历索取</div>
+        <div class="contact-h">完整简历邮件领取</div>
+        <div class="contact-v">REQUEST RESUME <span class="arrow">↗</span></div>
+        <div class="contact-hint">点击即发起邮件 · 含完整项目案例、PRD、过往业绩</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-brand">嘿哈土豆 · 徐玉欣</div>
+  <div class="f-meta">
+    海南大学 2026 届 · 大数据管理与应用 ·
+    <a href="mailto:1191091728@qq.com">1191091728@qq.com</a>
+    · © 2026 Portfolio
+  </div>
+</footer>
+
+<script>
+(function(){
+  var canvas = document.getElementById('particleCanvas');
+  var rain = document.getElementById('particleData');
+  if(!canvas || !rain) return;
+  var ctx = canvas.getContext('2d', {alpha:true});
+  var state = {dpr:Math.min(window.devicePixelRatio || 1,2),w:0,h:0,particles:[],mouse:{x:-9999,y:-9999}};
+  function rand(min,max){return Math.random()*(max-min)+min}
+  function inShape(nx,ny){
+    var palm = Math.pow((nx-.61)/.16,2)+Math.pow((ny-.52)/.16,2)<1;
+    var wrist = nx>.33 && nx<.58 && ny>.48+.08*Math.sin(nx*22) && ny<.68+.08*Math.sin(nx*16);
+    var thumb = nx>.56 && nx<.94 && Math.abs(ny-(.37-.34*(nx-.56)))<.052;
+    var index = nx>.61 && nx<1.03 && Math.abs(ny-(.38+.08*Math.sin(nx*8)))<.046;
+    var middle = nx>.62 && nx<1.02 && Math.abs(ny-(.50+.07*Math.sin(nx*7+1)))<.052;
+    var ring = nx>.60 && nx<.95 && Math.abs(ny-(.61+.05*Math.sin(nx*9+2)))<.047;
+    var pinky = nx>.57 && nx<.86 && Math.abs(ny-(.70+.045*Math.sin(nx*10+1)))<.04;
+    return palm || wrist || thumb || index || middle || ring || pinky;
+  }
+  function buildParticles(){
+    var target = Math.round(Math.min(2400,Math.max(920,state.w*state.h/620)));
+    state.particles = [];
+    var guard = 0;
+    while(state.particles.length < target && guard < target*45){
+      guard++;
+      var nx = rand(.2,1.08), ny = rand(.2,.84);
+      if(!inShape(nx,ny) && Math.random()>.12) continue;
+      state.particles.push({
+        x:rand(-60,state.w+60), y:rand(-60,state.h+60),
+        tx:nx*state.w, ty:ny*state.h, ox:rand(-16,16), oy:rand(-16,16),
+        vx:0, vy:0, size:rand(1.1,3.4)*(Math.random()>.82?1.75:1),
+        hue:Math.random()>.64?rand(38,48):rand(162,176),
+        alpha:rand(.34,.9), phase:rand(0,Math.PI*2)
+      });
+    }
+  }
+  function resize(){
+    state.w = window.innerWidth; state.h = window.innerHeight;
+    canvas.width = Math.floor(state.w*state.dpr); canvas.height = Math.floor(state.h*state.dpr);
+    canvas.style.width = state.w + 'px'; canvas.style.height = state.h + 'px';
+    ctx.setTransform(state.dpr,0,0,state.dpr,0,0);
+    buildParticles(); buildRain();
+  }
+  function buildRain(){
+    var tokens = ['AI','UX','PM','DATA','RESULT','REVIEW','FLOW','SCENE','0.91','Σ','β','λ','2025'];
+    var amount = Math.max(34,Math.min(72,Math.round(window.innerWidth/25)));
+    rain.replaceChildren();
+    for(var i=0;i<amount;i++){
+      var span = document.createElement('span');
+      span.textContent = tokens[Math.floor(Math.random()*tokens.length)];
+      span.style.left = rand(-4,102) + '%';
+      span.style.setProperty('--drift', rand(-80,80) + 'px');
+      span.style.animationDuration = rand(9,24) + 's';
+      span.style.animationDelay = rand(-24,0) + 's';
+      span.style.fontSize = rand(12,24) + 'px';
+      rain.appendChild(span);
+    }
+  }
+  function drawBg(t){
+    var g = ctx.createLinearGradient(0,0,state.w,state.h);
+    g.addColorStop(0,'rgba(3,43,38,.18)');
+    g.addColorStop(.48,'rgba(4,152,130,.12)');
+    g.addColorStop(1,'rgba(4,32,29,.24)');
+    ctx.fillStyle = g; ctx.fillRect(0,0,state.w,state.h);
+    ctx.save(); ctx.globalAlpha = .42; ctx.strokeStyle = 'rgba(213,255,246,.11)'; ctx.lineWidth = 1;
+    for(var y=-30;y<state.h;y+=68){
+      ctx.beginPath();
+      for(var x=0;x<=state.w;x+=18){
+        var wave = Math.sin(x*.009 + t*.0006 + y*.018)*13;
+        if(x===0) ctx.moveTo(x,y+wave); else ctx.lineTo(x,y+wave);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function loop(t){
+    ctx.clearRect(0,0,state.w,state.h); drawBg(t);
+    state.particles.forEach(function(p){
+      var targetX = p.tx + Math.sin(t*.0012+p.phase)*p.ox;
+      var targetY = p.ty + Math.cos(t*.001+p.phase)*p.oy;
+      var dxm = p.x-state.mouse.x, dym = p.y-state.mouse.y, dist2 = dxm*dxm+dym*dym;
+      if(dist2 < 15000){
+        var force = (1-dist2/15000)*32, angle = Math.atan2(dym,dxm);
+        targetX += Math.cos(angle)*force; targetY += Math.sin(angle)*force;
+      }
+      p.vx += (targetX-p.x)*.018; p.vy += (targetY-p.y)*.018;
+      p.vx *= .83; p.vy *= .83; p.x += p.vx; p.y += p.vy;
+      ctx.beginPath();
+      ctx.fillStyle = 'hsla('+p.hue+',72%,'+(p.hue<80?67:78)+'%,'+p.alpha+')';
+      ctx.shadowColor = p.hue<80?'rgba(218,180,82,.5)':'rgba(122,242,219,.46)';
+      ctx.shadowBlur = p.size*3.2;
+      ctx.arc(p.x,p.y,p.size,0,Math.PI*2); ctx.fill();
+    });
+    ctx.shadowBlur = 0;
+    requestAnimationFrame(loop);
+  }
+  window.addEventListener('resize', resize, {passive:true});
+  window.addEventListener('mousemove', function(e){state.mouse.x=e.clientX;state.mouse.y=e.clientY}, {passive:true});
+  window.addEventListener('mouseleave', function(){state.mouse.x=-9999;state.mouse.y=-9999});
+  resize(); requestAnimationFrame(loop);
+})();
+
+(function(){
+  'use strict';
+
+  // ===== Reveal on scroll =====
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.12, rootMargin:'0px 0px -60px 0px'});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ===== Progress bar & nav scroll =====
+  const bar = document.getElementById('progressBar');
+  const nav = document.getElementById('topNav');
+  function onScroll(){
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    const p = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    bar.style.width = p + '%';
+    if(h.scrollTop > 30) nav.classList.add('scrolled'); else nav.classList.remove('scrolled');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // ===== 数字计数 =====
+  const numEls = document.querySelectorAll('[data-num]');
+  const numIO = new IntersectionObserver((entries)=>{
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        const el = e.target;
+        const target = parseFloat(el.dataset.num);
+        const isFloat = String(target).includes('.');
+        const dur = 1400;
+        const start = performance.now();
+        function step(t){
+          const k = Math.min(1, (t - start) / dur);
+          const eased = 1 - Math.pow(1 - k, 3);
+          const v = target * eased;
+          // 保留原有 .suf 后缀
+          const sufEl = el.querySelector('.suf');
+          const sufHTML = sufEl ? sufEl.outerHTML : '';
+          el.innerHTML = (isFloat ? v.toFixed(1) : Math.floor(v)) + sufHTML;
+          if(k < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+        numIO.unobserve(el);
+      }
+    });
+  }, {threshold:0.4});
+  numEls.forEach(el => numIO.observe(el));
+
+  // ===== 鼠标光晕 =====
+  const glow = document.getElementById('cursorGlow');
+  let glowX = -1000, glowY = -1000;
+  let glowTX = -1000, glowTY = -1000;
+  document.addEventListener('mousemove', (e)=>{
+    glowTX = e.clientX - 190;
+    glowTY = e.clientY - 190;
+  });
+  (function loop(){
+    glowX += (glowTX - glowX) * 0.12;
+    glowY += (glowTY - glowY) * 0.12;
+    glow.style.transform = 'translate(' + glowX + 'px,' + glowY + 'px)';
+    requestAnimationFrame(loop);
+  })();
+
+  // ===== Smooth scroll for anchor =====
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e)=>{
+      const id = a.getAttribute('href');
+      if(id.length > 1){
+        const t = document.querySelector(id);
+        if(t){
+          e.preventDefault();
+          t.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      }
+    });
+  });
+
+  // ===== Hero 粒子层 =====
+  (function(){
+    var box = document.getElementById('heroParticles');
+    if(!box) return;
+    var chars = ['0','1','0','1','0','1','0.86','0.92','0.74','AI','RAG','PM','UX','0x1A','2026','TRUST','VERIFY','HASH','0xF2','Σ','Δ','λ','π','∞','α','β'];
+    var count = 36;
+    for(var i=0;i<count;i++){
+      var p = document.createElement('span');
+      p.className = 'particle';
+      var r = Math.random();
+      if(r < 0.25) p.classList.add('g');
+      else if(r < 0.55) p.classList.add('l');
+      else if(r < 0.72) p.classList.add('xl');
+      p.textContent = chars[Math.floor(Math.random()*chars.length)];
+      p.style.left = (Math.random()*100) + '%';
+      p.style.animationDuration = (14 + Math.random()*22) + 's';
+      p.style.animationDelay = (Math.random()*18) + 's';
+      p.style.top = (Math.random()*100) + '%';
+      box.appendChild(p);
+    }
+  })();
+
+})();
+</script>
+</body>
+</html>
